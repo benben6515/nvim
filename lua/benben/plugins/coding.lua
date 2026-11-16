@@ -169,3 +169,11 @@ end
 
 -- inc-rename: rename with a live preview window
 require("inc_rename").setup({})
+
+-- render-markdown: render headings/code blocks/tables/checkboxes in-buffer.
+-- Needs the markdown + markdown_inline parsers (already in the list above).
+require("render-markdown").setup({
+  -- Stop rendering while inserting inside a code block (keeps edits legible)
+  render_modes = { "n", "c", "t" },
+  anti_conceal = { enabled = true },
+})

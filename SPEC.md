@@ -150,6 +150,8 @@ agents (and future me) should read this file first.
     silences missing-fields
 - **lazydev.nvim**: completions for the Neovim API + the `vim.uv` library while
   editing this config
+- **render-markdown.nvim**: markdown rendered in-buffer (headings, code blocks,
+  tables, checkboxes) — for reviewing agent-written docs and PR text
 - **blink.cmp**: `enter` preset (Enter accepts), docs after 200 ms, auto-brackets
   after functions, cmdline completion for `:` only, ghost text off (nothing to
   clash with — no AI completions)

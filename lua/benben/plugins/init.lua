@@ -39,6 +39,7 @@ vim.pack.add({
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/nvim-mini/mini.pairs" },
+  { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
   { src = "https://github.com/folke/ts-comments.nvim" },
   { src = "https://github.com/folke/lazydev.nvim" },
   { src = "https://github.com/smjonas/inc-rename.nvim" },
