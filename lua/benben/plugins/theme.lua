@@ -75,3 +75,42 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   pattern = { "catppuccin", "dracula-soft" },
   callback = apply_overrides,
 })
+
+-- EXPERIMENT (not committed): sweep every remaining bg the colorscheme sets
+-- so all UI chrome (floats, pickers, statusline, bufferline) shows the
+-- terminal's blur. Groups that lose their meaning without a bg are kept.
+local keep_bg = {
+  Cursor = true, CursorIM = true, lCursor = true,
+  Visual = true, VisualNOS = true,
+  Search = true, IncSearch = true, CurSearch = true, MatchParen = true,
+  ColorColumn = true,
+  FloatShadow = true, FloatShadowThrough = true, PmenuShadow = true, PmenuShadowThrough = true,
+  SnippetTabstop = true, SnippetTabstopActive = true,
+  YankyPut = true, YankyYanked = true,
+}
+local function keep_group(name)
+  if keep_bg[name] then return true end
+  -- diff/git line tints and markdown code blocks carry meaning, keep them
+  if name:match("^Diff") or name:match("^Git") then return true end
+  if name:match("^RenderMarkdown") then return true end
+  -- nvim internals/debug only (but not nvim-tree, which is UI)
+  if name:match("^RedrawDebug") then return true end
+  if name:match("^Nvim") and not name:match("^NvimTree") then return true end
+  return false
+end
+local function clear_all_bg()
+  for _, name in ipairs(vim.fn.getcompletion("", "highlight")) do
+    if not keep_group(name) then
+      local ok, def = pcall(vim.api.nvim_get_hl, 0, { name = name, link = false })
+      if ok and def and def.bg then
+        def.bg = nil
+        vim.api.nvim_set_hl(0, name, def)
+      end
+    end
+  end
+end
+-- Plugins re-set their highlights lazily (bufferline on UIEnter, blink on
+-- first completion), so sweep once now and again once the UI is up.
+clear_all_bg()
+vim.api.nvim_create_autocmd({ "ColorScheme", "UIEnter" }, { pattern = "*", callback = clear_all_bg })
+vim.defer_fn(clear_all_bg, 500)
