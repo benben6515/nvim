@@ -83,6 +83,7 @@ local keep_bg = {
   Cursor = true, CursorIM = true, lCursor = true,
   Visual = true, VisualNOS = true,
   Search = true, IncSearch = true, CurSearch = true, MatchParen = true,
+  SnacksPickerSearch = true, SnacksPickerMatch = true,
   ColorColumn = true,
   FloatShadow = true, FloatShadowThrough = true, PmenuShadow = true, PmenuShadowThrough = true,
   SnippetTabstop = true, SnippetTabstopActive = true,
@@ -114,3 +115,11 @@ end
 clear_all_bg()
 vim.api.nvim_create_autocmd({ "ColorScheme", "UIEnter" }, { pattern = "*", callback = clear_all_bg })
 vim.defer_fn(clear_all_bg, 500)
+
+-- Picker matches: colorschemes style them as fg-only text (everforest green
+-- bold), so link them to Search for a bg. Re-applied on every :colorscheme.
+local function picker_match_bg()
+  vim.api.nvim_set_hl(0, "SnacksPickerMatch", { link = "Search" })
+end
+picker_match_bg()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = picker_match_bg })
