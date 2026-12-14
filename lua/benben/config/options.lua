@@ -58,6 +58,10 @@ opt.cmdheight = 2
 opt.undofile = true
 opt.undodir = vim.fn.stdpath("data") .. "/undodir"
 
+-- Per-project config via .nvim.lua; secure = don't run shell/write from it
+opt.exrc = true
+opt.secure = true
+
 -- Make Mason-installed binaries resolvable (vtsls etc. spawn from here)
 vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
 
