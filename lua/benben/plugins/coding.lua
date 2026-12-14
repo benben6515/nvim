@@ -19,6 +19,7 @@ do
     "python",
     "query",
     "regex",
+    "scss",
     "sql",
     "toml",
     "tsx",
@@ -105,14 +106,40 @@ vim.defer_fn(function()
       "stylua",
       "shfmt",
       "sqlfluff",
+      "sqls",
     },
     run_on_start = true,
     start_delay = 2000,
   })
 end, 200)
 
+-- vtsls: hybrid-mode companion for vue_ls. @vue/typescript-plugin lets
+-- tsserver understand .vue; "vue" in filetypes makes vtsls attach to .vue
+-- buffers so vue_ls's tsserver/request forwarding reaches it.
+-- https://github.com/vuejs/language-tools/wiki/Neovim
+vim.lsp.config("vtsls", {
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
+  settings = {
+    vtsls = {
+      tsserver = {
+        globalPlugins = {
+          {
+            name = "@vue/typescript-plugin",
+            location = vim.fs.joinpath(
+              vim.fn.stdpath("data"),
+              "mason/packages/vue-language-server/node_modules/@vue/typescript-plugin"
+            ),
+            languages = { "vue" },
+            configNamespace = "typescript",
+          },
+        },
+      },
+    },
+  },
+})
+
 -- nvim-lspconfig: server defaults; turning them on is one line (0.12)
-vim.lsp.enable({ "lua_ls", "vtsls", "eslint", "tailwindcss", "vue_ls", "pyright", "marksman", "jsonls", "taplo" })
+vim.lsp.enable({ "lua_ls", "vtsls", "eslint", "tailwindcss", "vue_ls", "pyright", "marksman", "jsonls", "taplo", "sqls" })
 
 -- conform: format on save, 1000ms timeout, LSP fallback
 local conform = require("conform")
