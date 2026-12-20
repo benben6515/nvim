@@ -91,9 +91,15 @@ vim.ui.select = function(items, opts, on_choice)
   Snacks.picker.select(items, opts, on_choice)
 end
 
--- Remote-plugin providers unused here; disabling silences checkhealth and
--- skips the provider searches at startup
+-- Node/perl/ruby remote-plugin providers unused; disabling silences checkhealth
+-- and skips the provider searches at startup. Python3 must stay enabled:
+-- molten-nvim (jupyter) is a Python remote plugin.
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
-vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
+
+-- molten runs through this venv: pynvim + jupyter_client live here
+local molten_python = vim.fs.normalize("~/.virtualenvs/neovim/bin/python")
+if vim.uv.fs_stat(molten_python) then
+  g.python3_host_prog = molten_python
+end

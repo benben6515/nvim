@@ -241,6 +241,28 @@ map("n", "<leader>gG", function()
   Snacks.lazygit()
 end, { desc = "Lazygit (cwd)" })
 
+-- molten: run code cells against a jupyter kernel (config: plugins/notebook.lua)
+map("n", "<leader>mi", "<cmd>MoltenInit<cr>", { desc = "Molten: Init Kernel (prompt)" })
+map("n", "<leader>mp", function()
+  local venv = os.getenv("VIRTUAL_ENV") or os.getenv("CONDA_PREFIX")
+  if venv ~= nil then
+    vim.cmd(("MoltenInit %s"):format(venv:match("/([^/]+)$")))
+  else
+    vim.cmd("MoltenInit")
+  end
+end, { desc = "Molten: Init Kernel (active venv)" })
+map("n", "<leader>rl", ":MoltenEvaluateLine<CR>", { silent = true, desc = "Molten: Eval Line" })
+map("n", "<leader>ro", ":MoltenEvaluateOperator<CR>", { silent = true, desc = "Molten: Eval Operator" })
+map("v", "<leader>r", ":<C-u>MoltenEvaluateVisual<CR>gv", { silent = true, desc = "Molten: Eval Selection" })
+map("n", "<leader>rr", ":MoltenReevaluateCell<CR>", { silent = true, desc = "Molten: Re-eval Cell" })
+map("n", "<leader>ra", ":MoltenReevaluateAll<CR>", { silent = true, desc = "Molten: Re-eval ALL cells (no restart)" })
+map("n", "<leader>rd", ":MoltenDelete<CR>", { silent = true, desc = "Molten: Delete Cell" })
+map("n", "<leader>oh", ":MoltenHideOutput<CR>", { silent = true, desc = "Molten: Hide Output" })
+map("n", "<leader>os", ":noautocmd MoltenEnterOutput<CR>", { silent = true, desc = "Molten: Enter Output" })
+map("n", "<leader>mx", ":MoltenOpenInBrowser<CR>", { silent = true, desc = "Molten: Output in Browser" })
+map("n", "<leader>mI", ":MoltenInterrupt<CR>", { silent = true, desc = "Molten: Interrupt Kernel" })
+map("n", "<leader>mR", ":MoltenRestart!<CR>", { silent = true, desc = "Molten: Restart Kernel, clear outputs" })
+
 -- agentic helpers: hand context from Neovim to a terminal agent (Claude Code /
 -- OpenCode). Pasting the path lands the agent on the exact line.
 local function copy_path_for_agent(absolute)

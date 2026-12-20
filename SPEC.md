@@ -45,8 +45,8 @@ agents (and future me) should read this file first.
     5. `benben.plugins`
   - `lua/benben/config/`: plain Neovim settings, one file per concern
   - `lua/benben/plugins/`: `init.lua` installs every plugin in one `vim.pack.add`
-    call, then requires each group file (`theme`, `ui`, `editor`, `coding`, `git`,
-    `keymaps`). Group files hold no non-plugin settings.
+    call, then requires each group file (`theme`, `ui`, `editor`, `coding`,
+    `notebook`, `git`, `keymaps`). Group files hold no non-plugin settings.
   - `colors/benben.lua`: shim for the local colorscheme in `lua/benben/colors/`
   - `after/lsp/<name>.lua`: per-server settings, auto-merged by 0.12 (no boilerplate)
 - Options:
@@ -259,4 +259,21 @@ Facts discovered while implementing (kept here so future agents don't re-learn t
   There is no plugin spec interpreter: if a plugin is added to `vim.pack.add`,
   its group file must also be required from `plugins/init.lua` (a missing
   require fails silently — this bit once).
+- **Notebook stack (molten):** molten-nvim is a Python remote plugin, so
+  `python3_host_prog` points at `~/.virtualenvs/neovim` (pynvim +
+  jupyter_client; recreate with `uv venv` + `uv pip install` if lost) and the
+  `loaded_python3_provider = 0` line in options.lua is gone. After install or
+  update, `:UpdateRemotePlugins` must run; the new manifest loads on next
+  start. jupytext.nvim needs the `jupytext` CLI (`uv tool install jupytext`);
+  image.nvim needs Homebrew imagemagick. Opening a `.ipynb` swaps the buffer
+  to markdown under the same filename; saving writes both files back.
+- **LOCAL PATCH in molten:** `load_image_nvim.lua` (inside the cloned plugin
+  at `~/.local/share/nvim/site/pack/core/opt/molten-nvim/lua/`) waits up to
+  1.5s for image.nvim's async load before reporting image size — without it
+  molten sizes the output float from a not-yet-loaded image and the plot gets
+  clipped to a few rows (upstream: molten #197/#346). **Re-apply after every
+  `vim.pack` update of molten-nvim.** Debug log for image rendering:
+  enable with
+  `require("image/utils/logger").setup({enabled=true,level="debug",file_path="/tmp/image.nvim.log"})`
+  (note: dotted vs slashed require paths are different Lua module instances).
 

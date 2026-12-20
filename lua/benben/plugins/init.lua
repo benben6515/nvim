@@ -44,6 +44,11 @@ vim.pack.add({
   { src = "https://github.com/folke/lazydev.nvim" },
   { src = "https://github.com/smjonas/inc-rename.nvim" },
 
+  -- notebook: jupyter as plain text (see notebook.lua)
+  { src = "https://github.com/benlubas/molten-nvim" },
+  { src = "https://github.com/3rd/image.nvim" },
+  { src = "https://github.com/GCBallesteros/jupytext.nvim" },
+
   -- git
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/nvim-mini/mini.diff" },
@@ -54,5 +59,6 @@ require("benben.plugins.theme")
 require("benben.plugins.ui")
 require("benben.plugins.editor")
 require("benben.plugins.coding")
+require("benben.plugins.notebook")
 require("benben.plugins.git")
 require("benben.plugins.keymaps")
