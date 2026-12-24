@@ -1,4 +1,5 @@
--- Colorschemes: 10 of them, switch freely. Default: everforest.
+-- Colorschemes: everforest (default), catppuccin, sonokai, dracula — switch
+-- via the colorscheme picker. Plus the local :colorscheme benben.
 
 -- Theme-agnostic italics/styles (read when the colorscheme loads)
 vim.g.everforest_enable_italic = true
