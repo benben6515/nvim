@@ -15,6 +15,11 @@ map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
 map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 
+-- Clear multicursors (nvim 0.13 builtin CTRL-L is taken by window nav above)
+map("n", "<C-q>", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
+
 map("n", "<leader>-", "<C-w>s", { desc = "Split below" })
 map("n", "<leader>|", "<C-w>v", { desc = "Split right" })
 map("n", "<leader>wd", "<C-w>c", { desc = "Delete window" })
