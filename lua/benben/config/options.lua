@@ -83,13 +83,8 @@ vim.diagnostic.config({
 -- Neovim 0.12 experimental message/commandline UI (ui2)
 require("vim._core.ui2").enable()
 
--- Route vim.ui through snacks (checkhealth: input + select)
-vim.ui.input = function(opts, on_confirm)
-  Snacks.input(opts, on_confirm)
-end
-vim.ui.select = function(items, opts, on_choice)
-  Snacks.picker.select(items, opts, on_choice)
-end
+-- vim.ui.input / vim.ui.select need no wiring here: snacks takes over both
+-- on UIEnter (input = { enabled = true }, picker ui_select defaults to true).
 
 -- Node/perl/ruby remote-plugin providers unused; disabling silences checkhealth
 -- and skips the provider searches at startup. Python3 must stay enabled:

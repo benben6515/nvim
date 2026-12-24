@@ -13,7 +13,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 -- Markdown spell stays off (crash guard carried over from the old config)
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
-  pattern = { "markdown", "markdown.mdx" },
+  pattern = { "markdown" },
   callback = function()
     vim.opt_local.spell = false
   end,

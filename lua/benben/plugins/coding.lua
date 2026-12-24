@@ -102,6 +102,7 @@ vim.defer_fn(function()
       "json-lsp",
       "taplo",
       "prettierd",
+      "prettier",
       "oxfmt",
       "stylua",
       "shfmt",
@@ -203,4 +204,6 @@ require("render-markdown").setup({
   -- Stop rendering while inserting inside a code block (keeps edits legible)
   render_modes = { "n", "c", "t" },
   anti_conceal = { enabled = true },
+  -- No LaTeX toolchain on this machine; off silences checkhealth
+  latex = { enabled = false },
 })
